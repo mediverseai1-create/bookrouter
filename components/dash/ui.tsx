@@ -1,0 +1,4 @@
+export const H = ({ children, sub }: { children: React.ReactNode; sub?: string }) => (<div className="mb-8"><h1 className="display text-4xl">{children}</h1>{sub && <p className="mt-2 text-muted">{sub}</p>}</div>);
+export const Stat = ({ label, value, hint }: { label: string; value: string | number; hint?: string }) => (<div className="card p-6"><p className="eyebrow !text-muted">{label}</p><p className="display mt-2 text-4xl">{value}</p>{hint && <p className="mt-1 text-sm text-muted">{hint}</p>}</div>);
+export const Panel = ({ title, children }: { title: string; children: React.ReactNode }) => (<section className="card mb-6 p-6"><h2 className="display mb-4 text-2xl">{title}</h2>{children}</section>);
+export const Empty = ({ children }: { children: React.ReactNode }) => <p className="rounded-xl bg-alt p-6 text-center text-muted">{children}</p>;

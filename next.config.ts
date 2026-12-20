@@ -1,17 +1,9 @@
 import type { NextConfig } from "next";
 
+// Webpack production build is used for Hostinger (no Turbopack native bindings).
 const nextConfig: NextConfig = {
-  /* config options here */
-  cacheComponents: true,
-  partialPrefetching: true,
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
-  },
+  poweredByHeader: false,
+  reactStrictMode: true,
 };
 
 export default nextConfig;

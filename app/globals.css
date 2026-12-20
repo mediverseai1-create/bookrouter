@@ -1,26 +1,40 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #fcfaf8;
+  --bg-alt: #f4f4f0;
+  --ink: #131624;
+  --muted: #4b5170;
+  --orange: #ff5a1f;
+  --violet: #4b2fe0;
+  --line: #e7e4de;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-alt: var(--bg-alt);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-brand: var(--orange);
+  --color-violet: var(--violet);
+  --color-line: var(--line);
+  --font-sans: var(--font-body), "Helvetica Neue", Arial, sans-serif;
+  --font-serif: var(--font-display), Georgia, serif;
+  --font-mono: var(--font-label), ui-monospace, monospace;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
-}
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-sans); }
+.display { font-family: var(--font-serif); font-weight: 800; letter-spacing: -0.02em; line-height: 0.98; }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--orange); font-weight: 600; }
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; border-radius:9999px; padding:.8rem 1.6rem; font-weight:700; transition: transform .15s, box-shadow .15s, background .15s; }
+.btn-primary { background: var(--orange); color:#fff; }
+.btn-primary:hover { background:#e84a10; transform: translateY(-1px); box-shadow:0 8px 20px -8px rgba(255,90,31,.7); }
+.btn-ghost { color: var(--ink); }
+.btn-ghost:hover { background: rgba(19,22,36,.06); }
+.card { background:#fff; border:1px solid var(--line); border-radius:24px; }
+.container-x { max-width: 1240px; margin-inline:auto; padding-inline: 24px; }
+@keyframes marquee { from { transform: translateX(0);} to { transform: translateX(-50%);} }
+.marquee { animation: marquee 40s linear infinite; }
+@keyframes fadeUp { from { opacity:0; transform: translateY(14px);} to {opacity:1; transform:none;} }
+.fade-up { animation: fadeUp .7s both; }
