@@ -18,8 +18,8 @@ export default async function Leads({ searchParams }: { searchParams: Promise<{ 
         <button className="btn btn-primary !py-2">Filter</button><a href="/api/export" className="btn btn-ghost border border-line !py-2">Export CSV</a></form>
       {leads?.length ? <ul className="divide-y divide-line">{leads.map((l) => (
         <li key={l.id} className="py-4">
-          <div className="flex flex-wrap justify-between gap-2"><div><b>{l.name}</b> <span className="text-muted">{l.email} · {l.company ?? "—"}{l.size ? ` · ${l.size} people` : ""}</span></div>
-            <div className="text-sm"><b>{l.score}</b>/100 · {l.status} · {l.reps?.name ? `→ ${l.reps.name}` : "unassigned"}</div></div>
+          <div className="flex flex-wrap justify-between gap-2"><div><b>{l.name}</b> <span className="text-muted">{l.email} , {l.company ?? "No company"}{l.size ? ` , ${l.size} people` : ""}</span></div>
+            <div className="text-sm"><b>{l.score}</b>/100 , {l.status} , {l.reps?.name ? `Owner: ${l.reps.name}` : "unassigned"}</div></div>
           {l.routed_by && <p className="text-xs text-muted">Routed by: {l.routed_by}</p>}
           {l.message && <p className="mt-1 text-sm text-muted">“{l.message}”</p>}
           {l.qualification && <div className="mt-2 rounded-xl bg-alt p-3 text-sm"><p><b>AI view ({l.qualification.fit}):</b> {l.qualification.summary}</p><p className="mt-1"><b>Next step:</b> {l.qualification.nextStep}</p></div>}

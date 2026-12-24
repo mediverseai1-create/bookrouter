@@ -28,7 +28,7 @@ export async function POST(req: Request) {
   const admin = createAdminClient();
   let userId: string | null = s.client_reference_id ?? null;
   const email: string | undefined = s.customer_details?.email ?? s.customer_email;
-  if (!userId && email) { const { data } = await admin.from("profiles").select("id").ilike("email", email).maybeSingle(); userId = data?.id ?? null; }
+  if (!userId && email) { const { data } = await admin.from("profiles").select("id").eq("email", email.toLowerCase()).maybeSingle(); userId = data?.id ?? null; }
   await admin.from("payments").upsert({ user_id: userId, email, plan, amount_cents: s.amount_total, stripe_session_id: s.id }, { onConflict: "stripe_session_id" });
   if (userId) await admin.from("subscriptions").upsert({ user_id: userId, plan, status: "active", stripe_session_id: s.id, updated_at: new Date().toISOString() });
   return Response.json({ received: true, activated: !!userId });

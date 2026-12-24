@@ -27,8 +27,10 @@ export async function addLead(_: Result | null, fd: FormData): Promise<Result> {
   (assigned ?? []).forEach((a) => { if (a.assigned_rep_id) load[a.assigned_rep_id] = (load[a.assigned_rep_id] ?? 0) + 1; });
   const l = p.data, score = scoreLead({ ...l, source: l.source ?? "manual" });
   const route = routeLead({ ...l, source: l.source ?? "manual" }, (rules ?? []) as Rule[], (reps ?? []) as Rep[], load);
-  const { error } = await sb.from("leads").insert({ user_id: user.id, ...l, source: l.source ?? "manual", score, status: statusFromScore(score), assigned_rep_id: route.repId, routed_by: route.by });
+  const { data: created, error } = await sb.from("leads").insert({ user_id: user.id, ...l, source: l.source ?? "manual", score, status: statusFromScore(score), assigned_rep_id: route.repId, routed_by: route.by }).select("id").single();
   if (error) return { ok: false, error: error.message };
+  // AI analysis runs automatically. The lead is already saved, so a failure or plan limit is not an error here.
+  if (created) await qualifyLead(created.id);
   revalidatePath("/dashboard", "layout"); return { ok: true };
 }
 

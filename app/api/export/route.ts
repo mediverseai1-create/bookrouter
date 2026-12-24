@@ -2,7 +2,7 @@ import { createClient, supabaseConfigured } from "@/lib/supabase/server";
 
 const esc = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""').replace(/^([=+\-@])/, "'$1")}"`;
 export async function GET() {
-  if (!supabaseConfigured()) return new Response("Not configured", { status: 503 });
+  if (!supabaseConfigured()) return new Response("Temporarily unavailable", { status: 503 });
   const sb = await createClient();
   const { data: { user } } = await sb.auth.getUser();
   if (!user) return new Response("Unauthorized", { status: 401 });
