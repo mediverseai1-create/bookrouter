@@ -4,7 +4,7 @@ const moved: [string, string][] = [
   ["/platform/form-scheduling", "/platform/meetings"], ["/platform/crm-routing", "/platform/routing"], ["/platform/handoff", "/platform/routing"],
   ["/platform/linkpage", "/platform/meetings"], ["/platform/orchestrator", "/platform/routing"], ["/platform/site-concierge", "/platform/ai-qualification"],
   ["/platform/web-engagement", "/platform/lead-scoring"], ["/enterprise", "/pricing"], ["/contact", "/about"], ["/careers", "/about"],
-  ["/reviews", "/"], ["/integrations", "/"], ["/resources", "/"], ["/resources/customer-stories", "/"],
+  ["/favicon.ico", "/icon.svg"], ["/reviews", "/"], ["/integrations", "/"], ["/resources", "/"], ["/resources/customer-stories", "/"],
 ];
 
 // Webpack production build is used for Hostinger (no Turbopack native bindings).
